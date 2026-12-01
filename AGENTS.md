@@ -11,6 +11,7 @@
 - Activate via WP Admin (`Appearance > Themes`) or CLI: `wp theme activate hello-theme-child`.
 - Quick sanity checks before committing:
   - `php -l functions.php` for syntax.
+  - `composer install && vendor/bin/phpcs` for WordPress Coding Standards (config in `phpcs.xml.dist`; `vendor/bin/phpcbf` fixes the mechanical ones).
   - Load a representative page and verify fonts/icons swap without layout shift and YouTube/video backgrounds still render.
 
 ## Coding Style & Naming

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="Hello Elementor Child (Jochen Schweizer)">
+	<description>WordPress Coding Standards for the child theme.</description>
+
+	<file>.</file>
+	<exclude-pattern>vendor/*</exclude-pattern>
+	<exclude-pattern>node_modules/*</exclude-pattern>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.2"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- Short array syntax is what Elementor's own child theme template uses. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+	</rule>
+	<rule ref="WordPress-Docs"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="hello-elementor-child"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="jochen_schweizer"/>
+				<element value="hello_elementor_child"/>
+				<element value="HELLO_ELEMENTOR_CHILD"/>
+			</property>
+		</properties>
+	</rule>
+
+	<arg value="ps"/>
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+</ruleset>
