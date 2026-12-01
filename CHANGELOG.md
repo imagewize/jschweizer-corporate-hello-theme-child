@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.9] - 2026-12-01
+
+### Added
+
+**PHPCS with WordPress Coding Standards:**
+- Added `composer.json`, `composer.lock` and `phpcs.xml.dist` (PHPCS 3.13, WPCS 3.4) as dev tooling; `vendor/` is gitignored and nothing from Composer ships to the site
+- Prefixes (`jochen_schweizer`, `hello_elementor_child`) and text domain (`hello-elementor-child`) come from this theme; short array syntax is allowed, as in Elementor's child theme template
+- Run `composer install && vendor/bin/phpcs`; documented in AGENTS.md
+
+### Changed
+
+**functions.php sniff fixes (no behavior change):**
+- Removed the blank line before the closing brace of `hello_elementor_child_scripts_styles()`
+- Removed the unused `$font_display` parameter from `jochen_schweizer_elementor_font_display()` and `jochen_schweizer_elementor_custom_fonts_display()`; both still return `swap`
+- Wrapped the commented-out icon font filter in `phpcs:disable` / `phpcs:enable`
+
+### Technical
+
+**CLAUDE.md Documentation:**
+- Removed the `style_loader_src` Google Fonts filter and the Google Fonts preconnects it described; neither exists in the code (preconnects removed in 2.1.7, Elementor loads fonts locally)
+- Replaced hard-coded `functions.php` line references with a grep hint, since they drift
+- Updated the Composer note: dev tools only
+
 ## [2.1.8] - 2026-03-30
 
 ### Added

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'HELLO_ELEMENTOR_CHILD_VERSION', '2.1.8' );
+define( 'HELLO_ELEMENTOR_CHILD_VERSION', '2.1.9' );
 
 /**
  * Load child theme scripts & styles.
@@ -31,7 +31,6 @@ function hello_elementor_child_scripts_styles() {
 		],
 		HELLO_ELEMENTOR_CHILD_VERSION
 	);
-
 }
 add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 
@@ -44,7 +43,7 @@ add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 /**
  * Set font-display: swap for Elementor Google Fonts
  */
-function jochen_schweizer_elementor_font_display( $font_display ) {
+function jochen_schweizer_elementor_font_display() {
 	return 'swap';
 }
 add_filter( 'elementor/frontend/print_google_fonts/font_display', 'jochen_schweizer_elementor_font_display' );
@@ -56,7 +55,7 @@ add_filter( 'elementor/frontend/print_google_fonts/font_display', 'jochen_schwei
  * Font Awesome icons are NOT affected by this filter.
  * Requires Elementor cache clear to take effect.
  */
-function jochen_schweizer_elementor_custom_fonts_display( $font_display ) {
+function jochen_schweizer_elementor_custom_fonts_display() {
 	return 'swap';
 }
 add_filter( 'elementor_pro/custom_fonts/font_display', 'jochen_schweizer_elementor_custom_fonts_display' );
@@ -88,10 +87,12 @@ add_filter( 'elementor_pro/custom_fonts/font_display', 'jochen_schweizer_element
  * @see docs/FONT-FACTS.md
  * @see docs/inline-font-icons-test.md
  */
+// phpcs:disable Squiz.PHP.CommentedOutCode, Squiz.Commenting.InlineComment, Universal.WhiteSpace.DisallowInlineTabs
 // function jochen_schweizer_elementor_icons_font_display( $font_display ) {
 // 	return 'swap';
 // }
 // add_filter( 'elementor_icons_font_display', 'jochen_schweizer_elementor_icons_font_display' );
+// phpcs:enable
 
 /**
  * Add preconnect hints for external resources
