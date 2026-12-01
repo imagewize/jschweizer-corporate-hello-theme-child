@@ -26,10 +26,9 @@ The theme implements a clean, focused approach following Elementor's best practi
      - **PageSpeed Warning**: This is a false positive per [Elementor GitHub Issue #33282](https://github.com/elementor/elementor/issues/33282)
      - **Alternative**: Enable "Inline Font Icons" feature to convert to SVG (see `docs/inline-font-icons-test.md`)
 
-2. **Resource Preconnect**: Early connection hints to reduce latency
-   - Google Fonts: `fonts.googleapis.com` and `fonts.gstatic.com`
-   - YouTube: Multiple domains for video backgrounds (`youtube.com`, `youtube-nocookie.com`, `i.ytimg.com`)
-   - Uses both `preconnect` (higher priority) and `dns-prefetch` (fallback)
+2. **Resource Hints**: `dns-prefetch` links for the YouTube video backgrounds (`youtube.com`, `youtube-nocookie.com`, `i.ytimg.com`)
+   - **No Google Fonts preconnects**: Elementor's "Load Google Fonts Locally" is active, so fonts come from the local server and PageSpeed flagged those preconnects as unused. Do not re-add them.
+   - Usercentrics (GDPR consent plugin) adds its own 5-6 preconnects; the theme cannot control them.
 
 3. **Load Order**: Child theme stylesheet loads after parent theme (priority 20) to ensure proper cascade
 
@@ -66,13 +65,13 @@ This theme requires:
 - Hello Elementor parent theme (must be installed)
 - Elementor Page Builder (recommended)
 
-No build process, npm, or composer is used. This is a direct WordPress theme deployment.
+No build process or npm is used, and nothing from Composer ships to the site: `composer.json` only installs PHPCS and WordPress Coding Standards as dev tools (`composer install && vendor/bin/phpcs`, config in `phpcs.xml.dist`). This is a direct WordPress theme deployment.
 
 ## Key Implementation Details
 
 ### Adding New Performance Optimizations
 
-All performance-related code is contained within the marked section in `functions.php:38-120`. When adding new optimizations:
+All performance-related code is contained within the marked section in `functions.php` (between the PERFORMANCE OPTIMIZATIONS comment markers). When adding new optimizations:
 
 1. Add functions between the comment markers:
    ```php
@@ -124,14 +123,14 @@ Add to `functions.php`. Follow the existing pattern:
 
 ### Font Loading Modifications
 
-The theme modifies Google Fonts URLs via the `style_loader_src` filter. If modifying this:
-- Check if parameter already exists before adding
-- Use `add_query_arg()` for URL manipulation
-- Only target `fonts.googleapis.com` URLs
+The theme does not rewrite Google Fonts URLs (there is no `style_loader_src` filter). Font display is set only through Elementor's own filters:
+- `elementor/frontend/print_google_fonts/font_display` → `swap`
+- `elementor_pro/custom_fonts/font_display` → `swap` (MyriadPro)
+- The icon font filter stays commented out on purpose (see `docs/FONT-FACTS.md`)
 
-### Preconnect Resources
+### Resource Hints
 
-To add new preconnect hints, modify `jochen_schweizer_resource_preconnect()` in `functions.php:99-114`. Use:
+To add a hint, modify `jochen_schweizer_resource_preconnect()` in `functions.php` (find it with `grep -n resource_preconnect functions.php`; line numbers drift). Use:
 - `preconnect` with `crossorigin` for CORS resources (fonts, API calls)
 - `dns-prefetch` as fallback for browsers without preconnect support
 - Priority 1 on `wp_head` hook to ensure earliest possible connection
