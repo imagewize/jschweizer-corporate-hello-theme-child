@@ -99,7 +99,7 @@ The optimizations in this child theme provide:
 The theme version is defined in [functions.php:17](functions.php#L17):
 
 ```php
-define( 'HELLO_ELEMENTOR_CHILD_VERSION', '2.1.8' );
+define( 'HELLO_ELEMENTOR_CHILD_VERSION', '2.1.9' );
 ```
 
 Update this constant when making changes to ensure proper cache busting.

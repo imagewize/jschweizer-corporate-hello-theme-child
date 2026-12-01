@@ -3,7 +3,7 @@
 Contributors: elemntor
 Requires at least: 5.9
 Tested up to: 6.2
-Stable tag: 2.1.8
+Stable tag: 2.1.9
 Version: 2.1.7
 Requires PHP: 5.6
 License: GNU General Public License v3 or later
@@ -61,6 +61,12 @@ License: CC0 1.0 Universal (CC0 1.0)
 Source: https://stocksnap.io/photo/4B83RD7BV9
 
 == Changelog ==
+
+= 2.1.9 - 12/01/26 =
+* ADDED: PHPCS with WordPress Coding Standards as Composer dev dependencies (phpcs.xml.dist). Nothing from Composer ships to the site.
+* CHANGED: functions.php sniff fixes: closing brace spacing, removed the unused parameter from the two font-display callbacks (both still return swap), phpcs markers around the commented-out icon font filter. No behavior change.
+* TECHNICAL: Fixed CLAUDE.md: removed the style_loader_src filter and Google Fonts preconnects it described but the code no longer has, and dropped drifting line references.
+* TECHNICAL: AGENTS.md lists the PHPCS check.
 
 = 2.1.8 - 03/30/26 =
 * ADDED: Rank Math filter to enable robots.txt and .htaccess editing via Rank Math SEO plugin admin interface.
